@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payments - Madrasa Fees Management</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/table.css">
+</head>
+<body>
+
+  <div class="app-shell">
+    <div id="sidebar-placeholder"></div>
+
+    <div class="main-area">
+      <header class="topbar">
+        <h2>Payments</h2>
+        <div class="topbar-admin"><div class="avatar">👤</div> Admin</div>
+      </header>
+
+      <main class="page-content">
+
+        <div class="toolbar">
+          <input type="text" placeholder="Search by student name or invoice no...">
+          <select>
+            <option>All Modes</option>
+            <option>Cash</option>
+            <option>UPI</option>
+            <option>Bank Transfer</option>
+            <option>Cheque</option>
+          </select>
+        </div>
+
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Invoice No</th>
+                <th>Student</th>
+                <th>Amount</th>
+                <th>Mode</th>
+                <th>Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>01 Jun 2026</td>
+                <td>INV-2026-0001</td>
+                <td>Muhammad Ali</td>
+                <td>₹300</td>
+                <td><span class="pill pill-blue">Cash</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>10 Jun 2026</td>
+                <td>INV-2026-0001</td>
+                <td>Muhammad Ali</td>
+                <td>₹500</td>
+                <td><span class="pill pill-blue">UPI</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>12 Jun 2026</td>
+                <td>INV-2026-0002</td>
+                <td>Umar Farooq</td>
+                <td>₹1,200</td>
+                <td><span class="pill pill-blue">Bank Transfer</span></td>
+                <td>Full settlement</td>
+              </tr>
+              <tr>
+                <td>15 Jun 2026</td>
+                <td>INV-2026-0003</td>
+                <td>Fatima Noor</td>
+                <td>₹300</td>
+                <td><span class="pill pill-blue">Cash</span></td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="table-footer">
+            <span>Showing 1 to 4 of 86 entries</span>
+            <div class="pagination">
+              <button>‹</button>
+              <button class="active">1</button>
+              <button>2</button>
+              <button>3</button>
+              <button>...</button>
+              <button>›</button>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>window.ACTIVE_NAV = "payments";</script>
+  <script src="js/sidebar.js"></script>
+</body>
+</html>

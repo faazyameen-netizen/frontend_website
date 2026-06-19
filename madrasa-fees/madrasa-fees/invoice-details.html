@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoice Details - Madrasa Fees Management</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/invoice-details.css">
+</head>
+<body>
+
+  <div class="app-shell">
+    <div id="sidebar-placeholder"></div>
+
+    <div class="main-area">
+      <header class="topbar">
+        <h2>Invoice Details</h2>
+        <div class="topbar-admin"><div class="avatar">👤</div> Admin</div>
+      </header>
+
+      <main class="page-content">
+
+        <a href="invoices.html" class="back-link" style="display:inline-flex;gap:6px;font-size:13px;color:var(--text-muted);margin-bottom:14px;">‹ Back to Invoices</a>
+
+        <div class="invoice-grid">
+
+          <!-- Invoice Information -->
+          <div class="card">
+            <div class="card-title">Invoice Information</div>
+            <div class="info-row"><span class="label">Invoice No</span><span class="value">INV-2026-0001</span></div>
+            <div class="info-row"><span class="label">Student</span><span class="value">Muhammad Ali</span></div>
+            <div class="info-row"><span class="label">Course</span><span class="value">Hifz</span></div>
+            <div class="info-row"><span class="label">Month / Year</span><span class="value">June / 2026</span></div>
+            <div class="info-row"><span class="label">Invoice Date</span><span class="value">01 Jun 2026</span></div>
+            <div class="info-row"><span class="label">Status</span><span class="pill pill-yellow">Partial</span></div>
+          </div>
+
+          <!-- Fee Breakdown -->
+          <div class="card">
+            <div class="card-title">Fee Breakdown</div>
+            <table class="fee-table">
+              <thead>
+                <tr><th>Fee Type</th><th>Amount (₹)</th><th>Discount (₹)</th><th>Net Amount (₹)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Tuition Fee (Monthly)</td><td>1,500</td><td>750 (50%)</td><td>750</td></tr>
+                <tr><td>Exam Fee (Term)</td><td>500</td><td>0</td><td>500</td></tr>
+                <tr><td>Book Fee (One Time)</td><td>2,000</td><td>1,000 (50%)</td><td>1,000</td></tr>
+                <tr><td>Total</td><td>4,000</td><td>1,750</td><td>2,250</td></tr>
+              </tbody>
+            </table>
+
+            <div class="pending-box">
+              <div class="label">Pending Amount</div>
+              <div class="value">₹700</div>
+            </div>
+
+            <button class="btn btn-outline" style="width:100%;">Download Invoice</button>
+          </div>
+
+          <!-- Payment History -->
+          <div class="card">
+            <div class="card-title">Payment History</div>
+
+            <div class="payment-history-item">
+              <span>01 Jun 2026</span><span>₹300</span><span>Cash</span>
+            </div>
+            <div class="payment-history-item">
+              <span>10 Jun 2026</span><span>₹500</span><span>UPI</span>
+            </div>
+
+            <div class="total-paid-row">
+              <span>Total Paid</span><span>₹800</span>
+            </div>
+
+            <button class="btn btn-primary" style="width:100%; margin-top:16px;" onclick="window.location.href='invoices.html'">Add Payment</button>
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>window.ACTIVE_NAV = "invoices";</script>
+  <script src="js/sidebar.js"></script>
+</body>
+</html>

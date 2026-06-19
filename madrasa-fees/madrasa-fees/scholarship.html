@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scholarship - Madrasa Fees Management</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/table.css">
+</head>
+<body>
+
+  <div class="app-shell">
+    <div id="sidebar-placeholder"></div>
+
+    <div class="main-area">
+      <header class="topbar">
+        <h2>Scholarship Categories</h2>
+        <div class="topbar-admin"><div class="avatar">👤</div> Admin</div>
+      </header>
+
+      <main class="page-content">
+
+        <div class="page-header">
+          <h3></h3>
+          <button class="btn btn-primary" onclick="alert('Open Add Category modal (future stage)')">+ Add Category</button>
+        </div>
+
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Discount Percentage (%)</th>
+                <th>Description</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>A</td>
+                <td>50%</td>
+                <td>Full Support Category</td>
+                <td class="action-icons"><span title="Edit">✏️</span><span title="Delete">🗑️</span></td>
+              </tr>
+              <tr>
+                <td>B</td>
+                <td>30%</td>
+                <td>Partial Support Category</td>
+                <td class="action-icons"><span title="Edit">✏️</span><span title="Delete">🗑️</span></td>
+              </tr>
+              <tr>
+                <td>C</td>
+                <td>10%</td>
+                <td>General Support Category</td>
+                <td class="action-icons"><span title="Edit">✏️</span><span title="Delete">🗑️</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>window.ACTIVE_NAV = "scholarship";</script>
+  <script src="js/sidebar.js"></script>
+</body>
+</html>

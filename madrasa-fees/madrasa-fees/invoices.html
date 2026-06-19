@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoices - Madrasa Fees Management</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/table.css">
+  <link rel="stylesheet" href="css/form.css">
+  <link rel="stylesheet" href="css/modal.css">
+</head>
+<body>
+
+  <div class="app-shell">
+    <div id="sidebar-placeholder"></div>
+
+    <div class="main-area">
+      <header class="topbar">
+        <h2>Invoices</h2>
+        <div class="topbar-admin"><div class="avatar">👤</div> Admin</div>
+      </header>
+
+      <main class="page-content">
+
+        <div class="toolbar">
+          <select>
+            <option>June</option>
+            <option>July</option>
+          </select>
+          <select>
+            <option>2026</option>
+            <option>2025</option>
+          </select>
+          <select>
+            <option>All Status</option>
+            <option>Paid</option>
+            <option>Partial</option>
+            <option>Unpaid</option>
+          </select>
+          <button class="btn btn-outline">Filter</button>
+          <select style="margin-left:auto;">
+            <option>Bulk Actions</option>
+            <option>Mark as Paid</option>
+            <option>Send Reminder</option>
+          </select>
+          <button class="btn btn-outline">Export</button>
+        </div>
+
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th><input type="checkbox"></th>
+                <th>Invoice No</th>
+                <th>Student</th>
+                <th>Month</th>
+                <th>Total Amount</th>
+                <th>Paid Amount</th>
+                <th>Pending Amount</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="checkbox"></td>
+                <td>INV-2026-0001</td>
+                <td>Muhammad Ali</td>
+                <td>June</td>
+                <td>₹1,500</td>
+                <td>₹800</td>
+                <td>₹700</td>
+                <td><span class="pill pill-yellow">Partial</span></td>
+                <td class="action-icons">
+                  <a href="invoice-details.html" title="View">🔍</a>
+                  <span title="Add Payment" onclick="openPaymentModal('INV-2026-0001','Muhammad Ali','700')">💳</span>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox"></td>
+                <td>INV-2026-0002</td>
+                <td>Umar Farooq</td>
+                <td>June</td>
+                <td>₹1,200</td>
+                <td>₹1,200</td>
+                <td>₹0</td>
+                <td><span class="pill pill-green">Paid</span></td>
+                <td class="action-icons">
+                  <a href="invoice-details.html" title="View">🔍</a>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox"></td>
+                <td>INV-2026-0003</td>
+                <td>Fatima Noor</td>
+                <td>June</td>
+                <td>₹800</td>
+                <td>₹300</td>
+                <td>₹500</td>
+                <td><span class="pill pill-yellow">Partial</span></td>
+                <td class="action-icons">
+                  <a href="invoice-details.html" title="View">🔍</a>
+                  <span title="Add Payment" onclick="openPaymentModal('INV-2026-0003','Fatima Noor','500')">💳</span>
+                </td>
+              </tr>
+              <tr>
+                <td><input type="checkbox"></td>
+                <td>INV-2026-0004</td>
+                <td>Abdullah Khan</td>
+                <td>June</td>
+                <td>₹1,500</td>
+                <td>₹0</td>
+                <td>₹1,500</td>
+                <td><span class="pill pill-red">Unpaid</span></td>
+                <td class="action-icons">
+                  <a href="invoice-details.html" title="View">🔍</a>
+                  <span title="Add Payment" onclick="openPaymentModal('INV-2026-0004','Abdullah Khan','1500')">💳</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="table-footer">
+            <span>Showing 1 to 4 of 120 entries</span>
+            <div class="pagination">
+              <button>‹</button>
+              <button class="active">1</button>
+              <button>2</button>
+              <button>3</button>
+              <button>...</button>
+              <button>30</button>
+              <button>›</button>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ============ ADD PAYMENT MODAL ============ -->
+  <div class="modal-overlay" id="paymentModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Add Payment</h3>
+        <button class="modal-close" onclick="closePaymentModal()">✕</button>
+      </div>
+
+      <div class="modal-invoice-summary">
+        <div>
+          <div class="label">Invoice No</div>
+          <div class="value" id="modalInvoiceNo">INV-2026-0001</div>
+        </div>
+        <div>
+          <div class="label">Student</div>
+          <div class="value" id="modalStudent">Muhammad Ali</div>
+        </div>
+        <div>
+          <div class="label">Pending Amount</div>
+          <div class="value red" id="modalPending">₹700</div>
+        </div>
+      </div>
+
+      <form id="addPaymentForm">
+        <div class="form-row" style="grid-template-columns: 1fr 1fr;">
+          <div class="form-field">
+            <label>Payment Amount</label>
+            <input type="number" placeholder="Enter amount" required>
+          </div>
+          <div class="form-field">
+            <label>Payment Mode</label>
+            <select required>
+              <option value="">Select Mode</option>
+              <option>Cash</option>
+              <option>UPI</option>
+              <option>Bank Transfer</option>
+              <option>Cheque</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field" style="margin-bottom:18px;">
+          <label>Payment Date</label>
+          <input type="date" required>
+        </div>
+
+        <div class="form-field full" style="margin-bottom:18px;">
+          <label>Note (Optional)</label>
+          <input type="text" placeholder="Enter note">
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" onclick="closePaymentModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Record Payment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>window.ACTIVE_NAV = "invoices";</script>
+  <script src="js/sidebar.js"></script>
+  <script>
+    function openPaymentModal(invoiceNo, student, pending) {
+      document.getElementById('modalInvoiceNo').textContent = invoiceNo;
+      document.getElementById('modalStudent').textContent = student;
+      document.getElementById('modalPending').textContent = '₹' + pending;
+      document.getElementById('paymentModal').classList.add('open');
+    }
+    function closePaymentModal() {
+      document.getElementById('paymentModal').classList.remove('open');
+    }
+    document.getElementById('addPaymentForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      alert('Payment recorded! (placeholder — will connect to backend later)');
+      closePaymentModal();
+    });
+  </script>
+</body>
+</html>

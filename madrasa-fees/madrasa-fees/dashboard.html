@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Madrasa Fees Management</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- ============ SIDEBAR ============ -->
+    <div id="sidebar-placeholder"></div>
+
+    <!-- ============ MAIN AREA ============ -->
+    <div class="main-area">
+
+      <!-- topbar -->
+      <header class="topbar">
+        <h2>Dashboard</h2>
+        <div class="topbar-admin">
+          <div class="avatar">👤</div>
+          Admin
+        </div>
+      </header>
+
+      <!-- page content -->
+      <main class="page-content">
+
+        <!-- stat cards -->
+        <div class="stats-row">
+
+          <div class="stat-card">
+            <div class="stat-label">Total Students</div>
+            <div class="stat-value-row">
+              <span class="stat-value">120</span>
+              <span class="stat-icon blue">👥</span>
+            </div>
+            <a href="students.html" class="stat-link">View all students</a>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Paid This Month</div>
+            <div class="stat-value-row">
+              <span class="stat-value">₹85,000</span>
+              <span class="stat-icon green">✓</span>
+            </div>
+            <a href="payments.html" class="stat-link">View details</a>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Pending Amount</div>
+            <div class="stat-value-row">
+              <span class="stat-value red">₹25,000</span>
+              <span class="stat-icon red">⚠</span>
+            </div>
+            <a href="invoices.html" class="stat-link">View details</a>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Partial Payments</div>
+            <div class="stat-value-row">
+              <span class="stat-value">18</span>
+              <span class="stat-icon yellow">👥</span>
+            </div>
+            <a href="students.html" class="stat-link">View students</a>
+          </div>
+
+        </div>
+
+        <!-- chart + activity -->
+        <div class="dashboard-grid">
+
+          <!-- income chart card -->
+          <div class="card">
+            <div class="card-title">Income Overview (This Month)</div>
+
+            <svg viewBox="0 0 600 220" width="100%" height="220" preserveAspectRatio="none">
+              <!-- gridlines -->
+              <line x1="0" y1="20"  x2="600" y2="20"  stroke="#eee" stroke-width="1" />
+              <line x1="0" y1="80"  x2="600" y2="80"  stroke="#eee" stroke-width="1" />
+              <line x1="0" y1="140" x2="600" y2="140" stroke="#eee" stroke-width="1" />
+              <line x1="0" y1="200" x2="600" y2="200" stroke="#eee" stroke-width="1" />
+
+              <!-- area fill under line -->
+              <path d="M0,180 L80,170 L160,150 L240,160 L320,110 L400,90 L480,40 L560,20 L600,15 L600,220 L0,220 Z"
+                    fill="#5b5fef" opacity="0.08" />
+
+              <!-- the line itself -->
+              <polyline points="0,180 80,170 160,150 240,160 320,110 400,90 480,40 560,20 600,15"
+                        fill="none" stroke="#5b5fef" stroke-width="2.5" />
+            </svg>
+
+            <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-top:4px;">
+              <span>1 Jun</span><span>5 Jun</span><span>10 Jun</span><span>15 Jun</span><span>20 Jun</span><span>25 Jun</span><span>30 Jun</span>
+            </div>
+
+            <div class="chart-actions">
+              <button class="btn btn-primary">Generate Monthly Invoices</button>
+              <button class="btn btn-outline">View All Invoices</button>
+            </div>
+          </div>
+
+          <!-- recent activity card -->
+          <div class="card">
+            <div class="card-title">Recent Activities</div>
+
+            <div class="activity-list">
+              <div class="activity-item">
+                <span class="activity-dot blue"></span>
+                <div class="activity-text">
+                  <p>Invoice generated for June</p>
+                  <div class="activity-time">Today, 10:30 AM</div>
+                </div>
+              </div>
+
+              <div class="activity-item">
+                <span class="activity-dot green"></span>
+                <div class="activity-text">
+                  <p>Payment received from Ali</p>
+                  <div class="activity-time">Today, 09:15 AM</div>
+                </div>
+              </div>
+
+              <div class="activity-item">
+                <span class="activity-dot gray"></span>
+                <div class="activity-text">
+                  <p>New student added - Umar</p>
+                  <div class="activity-time">Yesterday, 04:20 PM</div>
+                </div>
+              </div>
+
+              <div class="activity-item">
+                <span class="activity-dot yellow"></span>
+                <div class="activity-text">
+                  <p>Payment received from Fatima</p>
+                  <div class="activity-time">Yesterday, 11:45 AM</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>window.ACTIVE_NAV = "dashboard";</script>
+  <script src="js/sidebar.js"></script>
+</body>
+</html>

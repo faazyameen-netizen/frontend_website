@@ -1,0 +1,88 @@
+/* ===========================
+   1. DESIGN TOKENS (variables)
+   =========================== */
+:root {
+  --navy: #1e2541;          /* sidebar background */
+  --navy-light: #2a3354;    /* active nav item background */
+  --indigo: #5b5fef;        /* primary buttons, links, accents */
+  --indigo-dark: #4347d9;
+  --bg: #f5f6fa;             /* page background */
+  --card-bg: #ffffff;
+  --border: #e7e9f0;
+  --text-dark: #1f2433;
+  --text-muted: #8a8fa3;
+  --green: #2bb673;
+  --red: #e35d5d;
+  --yellow: #f2b94d;
+
+  --radius: 10px;
+  --sidebar-width: 230px;
+}
+
+/* ===========================
+   2. RESET
+   =========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text-dark);
+  font-size: 14px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+input, select {
+  font-family: inherit;
+  font-size: 14px;
+}
+
+/* ===========================
+   3. REUSABLE BUTTON STYLES
+   (we'll use these on every page)
+   =========================== */
+.btn {
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--indigo);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--indigo-dark);
+}
+
+.btn-outline {
+  background: #fff;
+  color: var(--text-dark);
+  border: 1px solid var(--border);
+}
+
+.btn-outline:hover {
+  background: var(--bg);
+}

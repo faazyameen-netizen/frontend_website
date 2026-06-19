@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Student - Madrasa Fees Management</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/form.css">
+</head>
+<body>
+
+  <div class="app-shell">
+    <div id="sidebar-placeholder"></div>
+
+    <div class="main-area">
+      <header class="topbar">
+        <h2>Add Student</h2>
+        <div class="topbar-admin"><div class="avatar">👤</div> Admin</div>
+      </header>
+
+      <main class="page-content">
+
+        <a href="students.html" class="back-link">‹ Back to Students</a>
+
+        <div class="form-card">
+          <form id="addStudentForm">
+
+            <div class="form-row">
+              <div class="form-field">
+                <label>Full Name</label>
+                <input type="text" placeholder="Enter full name" required>
+              </div>
+              <div class="form-field">
+                <label>Roll No</label>
+                <input type="text" placeholder="Enter roll number" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label>Course</label>
+                <select required>
+                  <option value="">Select Course</option>
+                  <option>Hifz</option>
+                  <option>Aalim</option>
+                  <option>Nazra</option>
+                  <option>Quran Tajweed</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>Scholarship Category</label>
+                <select>
+                  <option value="">Select Category</option>
+                  <option>A - Full Support</option>
+                  <option>B - Partial Support</option>
+                  <option>C - General Support</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label>Father / Guardian Name</label>
+                <input type="text" placeholder="Enter guardian name">
+              </div>
+              <div class="form-field">
+                <label>Phone Number</label>
+                <input type="tel" placeholder="Enter phone number" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label>Admission Date</label>
+                <input type="date">
+              </div>
+              <div class="form-field">
+                <label>Status</label>
+                <select>
+                  <option>Active</option>
+                  <option>Inactive</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field full">
+                <label>Address</label>
+                <input type="text" placeholder="Enter address">
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <a href="students.html" class="btn btn-outline">Cancel</a>
+              <button type="submit" class="btn btn-primary">Save Student</button>
+            </div>
+
+          </form>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>window.ACTIVE_NAV = "students";</script>
+  <script src="js/sidebar.js"></script>
+  <script>
+    // Stage: no backend yet — just confirm and go back to the list.
+    document.getElementById('addStudentForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      alert('Student saved! (placeholder — will connect to backend later)');
+      window.location.href = 'students.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses - Madrasa Fees Management</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/table.css">
+</head>
+<body>
+
+  <div class="app-shell">
+    <div id="sidebar-placeholder"></div>
+
+    <div class="main-area">
+      <header class="topbar">
+        <h2>Courses &amp; Fee Structure</h2>
+        <div class="topbar-admin"><div class="avatar">👤</div> Admin</div>
+      </header>
+
+      <main class="page-content">
+
+        <div class="page-header">
+          <h3></h3>
+          <button class="btn btn-primary" onclick="alert('Open Add Course modal (future stage)')">+ Add Course</button>
+        </div>
+
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>Course Name</th>
+                <th>Tuition Fee (Monthly)</th>
+                <th>Exam Fee (Term)</th>
+                <th>Book Fee (One Time)</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Hifz</td>
+                <td>₹1,500</td>
+                <td>₹500</td>
+                <td>₹2,000</td>
+                <td class="action-icons"><span title="Edit">✏️</span><span title="Delete">🗑️</span></td>
+              </tr>
+              <tr>
+                <td>Aalim</td>
+                <td>₹1,200</td>
+                <td>₹400</td>
+                <td>₹1,500</td>
+                <td class="action-icons"><span title="Edit">✏️</span><span title="Delete">🗑️</span></td>
+              </tr>
+              <tr>
+                <td>Nazra</td>
+                <td>₹800</td>
+                <td>₹300</td>
+                <td>₹1,000</td>
+                <td class="action-icons"><span title="Edit">✏️</span><span title="Delete">🗑️</span></td>
+              </tr>
+              <tr>
+                <td>Quran Tajweed</td>
+                <td>₹1,000</td>
+                <td>₹350</td>
+                <td>₹1,200</td>
+                <td class="action-icons"><span title="Edit">✏️</span><span title="Delete">🗑️</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>window.ACTIVE_NAV = "courses";</script>
+  <script src="js/sidebar.js"></script>
+</body>
+</html>

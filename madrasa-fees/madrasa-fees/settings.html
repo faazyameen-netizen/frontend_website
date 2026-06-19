@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Madrasa Fees Management</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/form.css">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+<body>
+
+  <div class="app-shell">
+    <div id="sidebar-placeholder"></div>
+
+    <div class="main-area">
+      <header class="topbar">
+        <h2>Settings</h2>
+        <div class="topbar-admin"><div class="avatar">👤</div> Admin</div>
+      </header>
+
+      <main class="page-content">
+
+        <div class="settings-layout">
+
+          <div class="settings-tabs">
+            <button class="active" onclick="selectTab(this)">General Settings</button>
+            <button onclick="selectTab(this)">Fee Settings</button>
+            <button onclick="selectTab(this)">Payment Methods</button>
+            <button onclick="selectTab(this)">Academic Settings</button>
+            <button onclick="selectTab(this)">Backup &amp; Restore</button>
+          </div>
+
+          <div class="settings-panel">
+            <h3>General Settings</h3>
+
+            <form id="settingsForm">
+              <div class="form-row">
+                <div class="form-field">
+                  <label>Institute Name</label>
+                  <input type="text" value="Jamia Noor Ul Islam">
+                </div>
+                <div class="form-field">
+                  <label>Phone Number</label>
+                  <input type="text" value="1234567890">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field full">
+                  <label>Email</label>
+                  <input type="email" value="info@jamianoor.com">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field full">
+                  <label>Address</label>
+                  <input type="text" value="123, Park Street, Kolkata, India">
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>window.ACTIVE_NAV = "settings";</script>
+  <script src="js/sidebar.js"></script>
+  <script>
+    function selectTab(el) {
+      document.querySelectorAll('.settings-tabs button').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      // Stage note: other tab panels (Fee, Payment, Academic, Backup) will be
+      // built out in a later pass — for now they just switch the highlighted tab.
+    }
+    document.getElementById('settingsForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      alert('Settings saved! (placeholder — will connect to backend later)');
+    });
+  </script>
+</body>
+</html>

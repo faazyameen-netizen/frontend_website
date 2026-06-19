@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports - Madrasa Fees Management</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/reports.css">
+</head>
+<body>
+
+  <div class="app-shell">
+    <div id="sidebar-placeholder"></div>
+
+    <div class="main-area">
+      <header class="topbar">
+        <h2>Reports</h2>
+        <div class="topbar-admin"><div class="avatar">👤</div> Admin</div>
+      </header>
+
+      <main class="page-content">
+
+        <div class="section-label">Select Report Type</div>
+
+        <div class="report-cards-row">
+          <div class="report-card selected" onclick="selectReport(this)">
+            <div class="report-icon green">📈</div>
+            <h4>Monthly Collection Report</h4>
+            <div class="report-desc">View monthly collection summary</div>
+          </div>
+          <div class="report-card" onclick="selectReport(this)">
+            <div class="report-icon blue">👤</div>
+            <h4>Student Wise Report</h4>
+            <div class="report-desc">View student payment history</div>
+          </div>
+          <div class="report-card" onclick="selectReport(this)">
+            <div class="report-icon purple">📚</div>
+            <h4>Course Wise Report</h4>
+            <div class="report-desc">View collection by course</div>
+          </div>
+          <div class="report-card" onclick="selectReport(this)">
+            <div class="report-icon red">⚠️</div>
+            <h4>Pending Fees Report</h4>
+            <div class="report-desc">View all pending payments</div>
+          </div>
+        </div>
+
+        <div class="section-label">Report Filters</div>
+
+        <div class="report-filters-card">
+          <div class="filter-row">
+            <div class="form-field">
+              <label>Month</label>
+              <select>
+                <option>June</option>
+                <option>July</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Year</label>
+              <select>
+                <option>2026</option>
+                <option>2025</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Course</label>
+              <select>
+                <option>All Courses</option>
+                <option>Hifz</option>
+                <option>Aalim</option>
+                <option>Nazra</option>
+                <option>Quran Tajweed</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="report-filters-actions">
+            <button class="btn btn-primary">Generate Report</button>
+            <button class="btn btn-outline" style="background:#e6f9ef; color:var(--green); border-color:#cdf0dd;">Export to Excel</button>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>window.ACTIVE_NAV = "reports";</script>
+  <script src="js/sidebar.js"></script>
+  <script>
+    function selectReport(el) {
+      document.querySelectorAll('.report-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+  </script>
+</body>
+</html>

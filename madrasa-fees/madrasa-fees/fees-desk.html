@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generate Invoices - Madrasa Fees Management</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/form.css">
+</head>
+<body>
+
+  <div class="app-shell">
+    <div id="sidebar-placeholder"></div>
+
+    <div class="main-area">
+      <header class="topbar">
+        <h2>Generate Monthly Invoices</h2>
+        <div class="topbar-admin"><div class="avatar">👤</div> Admin</div>
+      </header>
+
+      <main class="page-content">
+
+        <div class="form-card" style="max-width: 640px;">
+          <form id="generateInvoicesForm">
+
+            <div class="form-row">
+              <div class="form-field">
+                <label>Select Month</label>
+                <select>
+                  <option>June</option>
+                  <option>July</option>
+                  <option>August</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label>Select Year</label>
+                <select>
+                  <option>2026</option>
+                  <option>2025</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="option-columns">
+              <div>
+                <h4>Include Fees</h4>
+                <div class="checkbox-row">
+                  <input type="checkbox" id="tuition" checked>
+                  <label for="tuition">Tuition Fee (Monthly)</label>
+                </div>
+                <div class="checkbox-row">
+                  <input type="checkbox" id="exam" checked>
+                  <label for="exam">Exam Fee (Term)</label>
+                </div>
+                <div class="checkbox-row">
+                  <input type="checkbox" id="book">
+                  <label for="book">Book Fee (One Time)</label>
+                </div>
+              </div>
+
+              <div>
+                <h4>Options</h4>
+                <div class="checkbox-row">
+                  <input type="checkbox" id="scholarship" checked>
+                  <label for="scholarship">Apply Scholarship</label>
+                </div>
+                <div class="checkbox-row">
+                  <input type="checkbox" id="skipPaid" checked>
+                  <label for="skipPaid">Skip students with full payment</label>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">Generate Invoices</button>
+
+          </form>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>window.ACTIVE_NAV = "feesdesk";</script>
+  <script src="js/sidebar.js"></script>
+  <script>
+    document.getElementById('generateInvoicesForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      alert('Invoices generated! (placeholder — will connect to backend later)');
+      window.location.href = 'invoices.html';
+    });
+  </script>
+</body>
+</html>
